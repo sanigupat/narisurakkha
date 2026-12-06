@@ -153,6 +153,18 @@
             <div class="label">লোকেশন পিং</div>
             <div class="val" id="pingVal">--</div>
           </div>
+            <div class="stat">
+              <div class="label">ল্যাটিটিউড (Latitude)</div>
+              <div class="val" id="latVal">--</div>
+            </div>
+            <div class="stat">
+              <div class="label">লঙ্গিটিউড (Longitude)</div>
+              <div class="val" id="lngVal">--</div>
+            </div>
+            <div class="stat" style="grid-column: 1 / -1;">
+              <div class="label">লোকেশন তারিখ ও সময়</div>
+              <div class="val" id="locTimeVal">--</div>
+            </div>
         </div>
       </div>
 
@@ -184,9 +196,7 @@
   <script>
     (function () {
       const DB_URL = "https://nari-suraksha-51ee3-default-rtdb.asia-southeast1.firebasedatabase.app";
-      const SUPABASE_URL = "https://ojomthmigascxjpkjocg.supabase.co";
-      const SUPABASE_KEY = "sb_publishable_ayAtaNugOtrax8egVNVPPg_wRvgX58Q";
-      const SUPABASE_BUCKET_ENCODED = "SOS%20-audio";
+      const AUDIO_RELAY_URL = "https://narisurakkha.pages.dev/api/audio";
 
       const params = new URLSearchParams(window.location.search);
       const deviceId = (params.get("id") || "").trim();
@@ -228,7 +238,7 @@
         if (!n || n <= 0) return "তথ্য নেই";
         try {
           return new Date(n).toLocaleString("bn-IN", {
-            day: "2-digit", month: "short",
+            day: "2-digit", month: "short", year: "numeric",
             hour: "2-digit", minute: "2-digit", second: "2-digit"
           });
         } catch (_) {
@@ -322,13 +332,6 @@
         const phEl = el("mapPlaceholder");
         const gmapsBtn = el("gmapsBtn");
 
-        if (isSafeInside) {
-          mapEl.style.display = "none";
-          gmapsBtn.style.display = "none";
-          phEl.style.display = "block";
-          phEl.textContent = "ব্যবহারকারী বর্তমানে নিরাপদ জোনে (Safe Zone) আছেন, তাই গোপনীয়তার জন্য ম্যাপ বন্ধ রাখা হয়েছে।";
-          return;
-        }
 
         if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) {
           mapEl.style.display = "none";
@@ -363,14 +366,10 @@
         try {
           let blobUrl = audioBlobCache[storagePath];
           if (!blobUrl) {
-            const safePath = String(storagePath).split("/").map(encodeURIComponent).join("/");
-            const publicUrl = `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET_ENCODED}/${safePath}`;
-            const authUrl = `${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET_ENCODED}/${safePath}`;
-
-            let res = await fetch(publicUrl);
-            if (!res.ok) {
-              res = await fetch(authUrl, { headers: { "apikey": SUPABASE_KEY } });
-            }
+            const parts = String(storagePath || "").split("/").filter(Boolean);
+          const fileName = parts[parts.length - 1] || "";
+          const relayUrl = `${AUDIO_RELAY_URL}?id=${encodeURIComponent(deviceId)}&file=${encodeURIComponent(fileName)}`;
+          const res = await fetch(relayUrl, { headers: { "X-NS-Track": "NariSuraksha-Web" } });
             if (!res.ok) throw new Error("Audio HTTP " + res.status);
             const blob = await res.blob();
             blobUrl = URL.createObjectURL(blob);
@@ -445,6 +444,9 @@
             el("timeVal").textContent = "--";
             el("reasonVal").textContent = "অপেক্ষারত";
             el("pingVal").textContent = "0";
+              el("latVal").textContent = "--";
+              el("lngVal").textContent = "--";
+              el("locTimeVal").textContent = "--";
             updateMap(NaN, NaN, false);
             renderAudios(null);
             return;
@@ -478,8 +480,12 @@
           el("pingVal").textContent = data.ping_count != null ? String(data.ping_count) : "0";
 
           const lat = parseFloat(data.latitude);
-          const lng = parseFloat(data.longitude);
-          updateMap(lat, lng, isSafeInside);
+            const lng = parseFloat(data.longitude);
+            const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && !(lat === 0 && lng === 0);
+            el("latVal").textContent = hasCoords ? lat.toFixed(6) : "তথ্য নেই";
+            el("lngVal").textContent = hasCoords ? lng.toFixed(6) : "তথ্য নেই";
+            el("locTimeVal").textContent = formatTime(data.last_location_time || data.timestamp);
+            updateMap(lat, lng, isSafeInside);
           renderAudios(data.audio_records);
         } catch (err) {
           el("syncPill").textContent = "রিট্রাই হচ্ছে...";
