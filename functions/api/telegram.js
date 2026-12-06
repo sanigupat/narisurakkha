@@ -9,7 +9,7 @@ export async function onRequest(context) {
     const token = (env.TELEGRAM_BOT_TOKEN || "").trim();
     const chatId = (env.TELEGRAM_CHAT_ID || "").trim();
     if (!token || !chatId) {
-      return jsonResponse({ ok: false, error: "Server not configured" }, 500);
+      return jsonResponse({ ok: false, error: "Server not configured", keys: Object.keys(env || {}) }, 500);
     }
 
     if (request.headers.get("X-NS-App") !== "NariSuraksha") {
