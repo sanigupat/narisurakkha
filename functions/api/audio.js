@@ -2,6 +2,7 @@ const SUPABASE_URL = "https://ojomthmigascxjpkjocg.supabase.co";
 const SUPABASE_BUCKET_ENCODED = "SOS%20-audio";
 const ALLOWED_ORIGINS = new Set([
   "https://narisurakkha.pages.dev",
+  "https://narisuraksha.pages.dev",
   "https://sanigupat.github.io",
 ]);
 
