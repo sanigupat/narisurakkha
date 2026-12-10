@@ -1005,6 +1005,19 @@
                     <i class="fa-brands fa-android text-base"></i>
                     APK Download
                 </a>
+                                <!-- Language Switcher (Banglish / বাংলা / EN) -->
+                <div id="nsLangWrap" class="relative">
+                    <button id="nsLangBtn" type="button" aria-label="Change Language" class="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold text-slate-100 bg-slate-800/80 hover:bg-slate-700/80 border border-electricCyan/35 rounded-lg transition-colors cursor-pointer">
+                        <i class="fa-solid fa-globe text-electricCyan text-sm"></i>
+                        <span id="nsLangLabel">BL</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                    </button>
+                    <div id="nsLangMenu" class="hidden absolute right-0 mt-2 w-36 rounded-xl bg-darkNavy/95 backdrop-blur-xl border border-electricCyan/30 shadow-2xl py-1.5 z-50">
+                        <button type="button" data-ns-lang="bl" class="ns-lang-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-electricCyan bg-electricCyan/10 hover:bg-electricCyan/15 flex items-center justify-between"><span>Banglish</span><span class="ns-lang-tick">✓</span></button>
+                        <button type="button" data-ns-lang="bn" class="ns-lang-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between"><span>বাংলা</span><span class="ns-lang-tick"></span></button>
+                        <button type="button" data-ns-lang="en" class="ns-lang-opt w-full text-left px-3.5 py-2 text-xs font-semibold text-slate-200 hover:bg-slate-800 flex items-center justify-between"><span>English</span><span class="ns-lang-tick"></span></button>
+                    </div>
+                </div>
                 <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden text-slate-200 hover:text-electricCyan p-2 rounded-lg bg-slate-800/60 border border-slate-700/60">
                     <i id="menuIcon" class="fa-solid fa-bars text-xl"></i>
                 </button>
@@ -3017,6 +3030,7 @@
   </div>
   <div style="font-size:0.86rem;color:#9ca3af;">যোগাযোগ: <a href="mailto:narisurakkha.official@gmail.com" style="color:#93c5fd;text-decoration:none;font-weight:600;">narisurakkha.official@gmail.com</a></div>
 </footer>
+<script src="/lang.js"></script>
 </body>
 </html>
 
