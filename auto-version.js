@@ -157,7 +157,11 @@
       applyRelease(cached);
     }
     if (force || !cached || !cached.ts || (Date.now() - cached.ts > CACHE_TTL_MS)) {
-      fetchLatest();
+      if (document.readyState === "complete") {
+        fetchLatest();
+      } else {
+        window.addEventListener("load", function () { fetchLatest(); }, { once: true });
+      }
     }
   }
 
