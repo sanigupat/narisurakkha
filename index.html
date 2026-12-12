@@ -102,7 +102,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -128,7 +129,9 @@
     </script>
 
     <!-- FontAwesome 6 Free -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></noscript>
 
     <style>
         body {
@@ -1005,6 +1008,15 @@
   #nsContactName, #nsPrimaryNum, #nsPoliceBackupInput, #nsBackupToggle, #nsShakeBtn, #nsHoloResetBtn {
     min-height: 24px;
   }
+  /* Non-blocking FontAwesome: swap display + prevent icon CLS */
+  @font-face {
+    font-family: "Font Awesome 6 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/webfonts/fa-solid-900.woff2") format("woff2");
+  }
+  .fa-solid { display: inline-block; min-width: 0.85em; line-height: 1; }
 </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
@@ -1036,7 +1048,7 @@
             <!-- CTA + Mobile Button -->
             <div class="flex items-center gap-3">
                 <a href="#download" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-royalBlue to-electricCyan rounded-xl shadow-lg shadow-electricCyan/20 hover:shadow-electricCyan/45 hover:-translate-y-0.5 transition-all">
-                    <i class="fa-brands fa-android text-base"></i>
+                    <svg class="inline-block w-[1.2em] h-[0.92em] align-[-0.1em] shrink-0 text-base" viewBox="1 6 22 15" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.5 19.5a9.5 9.5 0 0 1 19 0zM8.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1zM15.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7.25 11.3L5.3 7.9M16.75 11.3L18.7 7.9"/></svg>
                     APK Download
                 </a>
                                 <!-- Language Switcher (Banglish / বাংলা / EN) -->
@@ -1899,7 +1911,7 @@
 
                 <div class="space-y-4 max-w-2xl mx-auto">
                     <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-electricCyan bg-electricCyan/10 px-4 py-1.5 rounded-full border border-electricCyan/25">
-                        <i class="fa-brands fa-android"></i> Official Android Release
+                        <svg class="inline-block w-[1.2em] h-[0.92em] align-[-0.1em] shrink-0" viewBox="1 6 22 15" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.5 19.5a9.5 9.5 0 0 1 19 0zM8.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1zM15.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7.25 11.3L5.3 7.9M16.75 11.3L18.7 7.9"/></svg> Official Android Release
                     </span>
                     <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">Nari Suraksha v4.8 Download</h2>
                     <p class="text-slate-300 text-base">Apnar safety partner ekhoni Android phone-e free install korun.</p>
@@ -1910,7 +1922,7 @@
                     <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><i class="fa-solid fa-code-branch text-electricCyan mr-1.5"></i>Version: v4.8</span>
                     <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><i class="fa-solid fa-file-arrow-down text-electricCyan mr-1.5"></i>Size: 12.1 MB</span>
                     <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-[11px] font-mono text-slate-300 break-all"><i class="fa-solid fa-shield-halved text-electricCyan mr-1.5"></i>SHA-256: bff45d0202b1caac800193c817a0004638557f91e3c07c7c61633efd539bb4df</span>
-                    <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><i class="fa-brands fa-android text-emerald-400 mr-1.5"></i>Android 8.0+</span>
+                    <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><svg class="inline-block w-[1.2em] h-[0.92em] align-[-0.1em] shrink-0 text-emerald-400 mr-1.5" viewBox="1 6 22 15" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M2.5 19.5a9.5 9.5 0 0 1 19 0zM8.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1zM15.5 14.45a1.05 1.05 0 1 0 0 2.1a1.05 1.05 0 1 0 0-2.1z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M7.25 11.3L5.3 7.9M16.75 11.3L18.7 7.9"/></svg>Android 8.0+</span>
                     <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><i class="fa-solid fa-wifi text-amber-400 mr-1.5"></i>Offline-First</span>
                     <span class="px-4 py-2 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200"><i class="fa-solid fa-lock-open text-sky-400 mr-1.5"></i>Zero Login</span>
                 </div>
