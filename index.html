@@ -160,6 +160,29 @@
             opacity: 1;
             transform: translateY(0);
         }
+        #howitworks { overflow-x: clip; }
+        #howitworks .reveal {
+            opacity: 0;
+            transform: translateY(42px) scale(0.96);
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #howitworks .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        @media (min-width: 640px) {
+            #howitworks .space-y-8 > .reveal:nth-child(odd) .glass-card {
+                transform: translateX(-28px);
+                transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            #howitworks .space-y-8 > .reveal:nth-child(even) .glass-card {
+                transform: translateX(28px);
+                transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            #howitworks .space-y-8 > .reveal.visible .glass-card {
+                transform: translateX(0);
+            }
+        }
         .accordion-content {
             display: grid;
             grid-template-rows: 0fr;
@@ -2745,7 +2768,23 @@
             });
         }, { threshold: 0.08 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        const workflowObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.intersectionRatio >= 0.15) {
+                    entry.target.classList.add('visible');
+                } else if (entry.intersectionRatio === 0) {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: [0, 0.15] });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            if (el.closest('#howitworks')) {
+                workflowObserver.observe(el);
+            } else {
+                revealObserver.observe(el);
+            }
+        });
 
         // 6. Back to Top Button
         const backToTop = document.getElementById('backToTop');
