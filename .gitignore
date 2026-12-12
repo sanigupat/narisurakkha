@@ -1,6 +1,8 @@
-
 *.bak
 *.bak*
 *.sh
 .env
 .env.*
+*.py
+site_code.txt
+sitemap.txt

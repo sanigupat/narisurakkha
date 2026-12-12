@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /track
+Disallow: /track.html
+Disallow: /api/
 
 Sitemap: https://narisuraksha.pages.dev/sitemap.xml
