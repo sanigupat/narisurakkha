@@ -982,7 +982,7 @@
     display: flex;
   }
   #nsMagicModal img {
-    max-width: 96vw;
+    width: auto; height: auto; object-fit: contain; max-width: 96vw;
     max-height: 88vh;
     border-radius: 0.9rem;
     border: 1px solid rgba(56, 189, 248, 0.5);
@@ -1156,10 +1156,10 @@
                         <!-- Floating 3D Shield Icons -->
                         <div class="ns-float-shields">
                             <div class="ns-shield-slot">
-                                <img src="purple-shield.jpg" alt="Nari Suraksha 11-Layer Safety Shield" class="ns-shield-img" style="mix-blend-mode: screen; filter: brightness(1.06) contrast(1.14);" loading="eager">
+                                <img src="purple-shield.webp" width="160" height="160" alt="Nari Suraksha 11-Layer Safety Shield" class="ns-shield-img" style="mix-blend-mode: screen; filter: brightness(1.06) contrast(1.14);" loading="eager">
                             </div>
                             <div class="ns-shield-slot cyan">
-                                <img src="guardian-shield.jpg" alt="Nari Suraksha Guardian Mode Shield" class="ns-shield-img wings" loading="eager">
+                                <img src="guardian-shield.webp" width="209" height="250" alt="Nari Suraksha Guardian Mode Shield" class="ns-shield-img wings" loading="eager">
                             </div>
                         </div>
 
@@ -2023,7 +2023,7 @@
               <p>'Allow' korlei user-er app-e <strong>Green Dot</strong> hoye jabe. Erpor guardian jokhon icche oi eki link-e tap kore <strong>Live Map, Battery %, Last Update Time o Emergency Audio Recording</strong> dekhte o shunte parben.</p>
             </div>
             <div class="ns-visual-slot" onclick="document.getElementById('nsMagicModal').classList.add('open')" title="Click to zoom">
-              <img src="magic-link-guide.webp?v=3" alt="Nari Suraksha Magic Link 4-Step Visual Guide" loading="lazy" decoding="async">
+              <img src="magic-link-guide.webp?v=3" width="1800" height="1012" alt="Nari Suraksha Magic Link 4-Step Visual Guide" loading="lazy" decoding="async">
               <div class="ns-visual-bar">
                 <span><i class="fa-solid fa-eye" style="color:#38bdf8;"></i> <strong>Visual Guide:</strong> Red Dot theke Green Dot &amp; Live Tracking</span>
                 <span class="ns-zoom-chip"><i class="fa-solid fa-magnifying-glass-plus"></i> Tap to Zoom</span>
@@ -3063,7 +3063,7 @@
 
 <div id="nsMagicModal" onclick="if(event.target===this)this.classList.remove('open')">
   <button id="nsMagicClose" type="button" onclick="document.getElementById('nsMagicModal').classList.remove('open')" aria-label="Close">&times;</button>
-  <img src="magic-link-guide.webp?v=3" alt="Nari Suraksha Magic Link 4-Step Full Guide" loading="lazy" decoding="async">
+  <img src="magic-link-guide.webp?v=3" width="1800" height="1012" alt="Nari Suraksha Magic Link 4-Step Full Guide" loading="lazy" decoding="async">
 </div>
 
 
@@ -3094,7 +3094,7 @@
       <span>Nari Suraksha Brand Notice</span>
     </div>
     <div id="ns-dmca-wrap" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:12px;background:rgba(34,197,94,0.16);border:1.5px solid #22c55e;">
-      <a href="//www.dmca.com/Protection/Status.aspx?ID=033b436e-0436-41d0-a993-e7f7a584962a" title="DMCA.com Protection Status" class="dmca-badge"> <img src ="https://images.dmca.com/Badges/DMCA_logo-grn-btn100w.png?ID=033b436e-0436-41d0-a993-e7f7a584962a"  alt="DMCA.com Protection Status" /></a>  <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
+      <a href="//www.dmca.com/Protection/Status.aspx?ID=033b436e-0436-41d0-a993-e7f7a584962a" title="DMCA.com Protection Status" class="dmca-badge"> <img src="https://images.dmca.com/Badges/DMCA_logo-grn-btn100w.png?ID=033b436e-0436-41d0-a993-e7f7a584962a" width="100" height="36" loading="lazy" decoding="async" alt="DMCA.com Protection Status" /></a>  <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"> </script>
     </div>
   </div>
 </div>
