@@ -2800,6 +2800,23 @@
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+
+        // 7. APK Download Telegram Notification
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('a[href*=".apk"]');
+            if (!link) return;
+            const href = link.getAttribute('href') || '';
+            const m = href.match(/\/download\/(v[0-9.]+)\//i);
+            const version = m ? m[1] : 'Latest';
+            try {
+                fetch('/api/download-notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ version }),
+                    keepalive: true
+                }).catch(() => {});
+            } catch {}
+        });
     </script>
 
 <script id="ns-3d-script">
