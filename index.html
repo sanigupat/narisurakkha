@@ -1021,6 +1021,10 @@
   }
   .fa-solid { display: inline-block; min-width: 0.85em; line-height: 1; }
 </style>
+<style id="ns-inp-opt">
+  a, button, input, select, textarea, [role="button"], .cursor-pointer, .ns-visual-slot { touch-action: manipulation; }
+  .ns-roadmap-track, .ns-magic-box { contain: layout style; }
+</style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
 
@@ -2788,22 +2792,22 @@
 
         // 6. Back to Top Button
         const backToTop = document.getElementById('backToTop');
+        let backToTopVisible = false;
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 450) {
-                backToTop.classList.remove('opacity-0', 'pointer-events-none');
-                backToTop.classList.add('opacity-100');
-            } else {
-                backToTop.classList.add('opacity-0', 'pointer-events-none');
-                backToTop.classList.remove('opacity-100');
-            }
-        });
+            const shouldShow = window.scrollY > 450;
+            if (shouldShow === backToTopVisible) return;
+            backToTopVisible = shouldShow;
+            backToTop.classList.toggle('opacity-0', !shouldShow);
+            backToTop.classList.toggle('pointer-events-none', !shouldShow);
+            backToTop.classList.toggle('opacity-100', shouldShow);
+        }, { passive: true });
         backToTop.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         // 7. APK Download Telegram Notification
         document.addEventListener('click', (e) => {
-            const link = e.target.closest('a[href*=".apk"]');
+            const link = e.target instanceof Element ? e.target.closest('a[href*=".apk"]') : null;
             if (!link) return;
             const href = link.getAttribute('href') || '';
             const m = href.match(/\/download\/(v[0-9.]+)\//i);
@@ -3062,8 +3066,16 @@
     var ping = 14;
     var syncing = false;
 
+    var dcInView = true;
+    if ('IntersectionObserver' in window && (pipeline || speedEl)) {
+        dcInView = false;
+        new IntersectionObserver(function(entries) {
+            dcInView = entries[0].isIntersecting;
+        }, { rootMargin: '100px' }).observe(pipeline || speedEl);
+    }
+
     setInterval(function() {
-        if (syncing) return;
+        if (syncing || document.hidden || !dcInView) return;
         var ms = 31 + Math.floor(Math.random() * 16);
         if (speedEl) speedEl.textContent = ms + ' ms';
     }, 2400);
