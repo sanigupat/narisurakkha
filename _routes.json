@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/lang.js",
+    "/auto-version.js",
+    "/tailwind.min.css",
+    "/purple-shield.webp",
+    "/guardian-shield.webp",
+    "/magic-link-guide.webp",
+    "/favicon-48.png",
+    "/favicon-192.png",
+    "/logo.png",
+    "/share-preview.jpg",
+    "/robots.txt",
+    "/sitemap.xml"
+  ]
+}

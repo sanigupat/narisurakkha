@@ -1023,7 +1023,11 @@
 </style>
 <style id="ns-inp-opt">
   a, button, input, select, textarea, [role="button"], .cursor-pointer, .ns-visual-slot { touch-action: manipulation; }
-  .ns-roadmap-track, .ns-magic-box { contain: layout style; }
+  .ns-roadmap-track, .ns-magic-box, #howitworks { contain: layout style; }
+  i[class*="fa-"] { display: inline-block; min-width: 1em; min-height: 1em; }
+  @media (max-width: 768px) {
+    .ns-magic-box, .backdrop-blur-lg { backdrop-filter: blur(4px) !important; -webkit-backdrop-filter: blur(4px) !important; }
+  }
 </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-electricCyan selection:text-deepBlue">
